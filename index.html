@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>ظرف لرنرون</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;700&display=swap">
+<style>
+:root{--bg1:#1b050d;--bg2:#4a1128;--pink:#f3c9cf;--pink2:#e7a7b2;--pink3:#d98c9a;--paper:#fffaf1;--ink:#5b1224;--gold:#d9a441;--text:#fbe9ee;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--bg1) radial-gradient(ellipse at 50% 35%,var(--bg2),var(--bg1) 72%) fixed;display:grid;place-items:center;font-family:Cairo,system-ui,sans-serif;color:var(--text);overflow-x:hidden}
+.stage{position:relative;width:340px;height:560px;margin:16px 0}
+.login{position:absolute;top:0;left:0;right:0;height:280px;display:flex;flex-direction:column;justify-content:center;gap:10px;transition:opacity .5s,transform .5s}
+h1{margin:0;font:700 36px 'Aref Ruqaa',serif;text-align:center;color:var(--pink)}
+.sub{margin:0 0 6px;text-align:center;font-size:14px;opacity:.8}
+input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid rgba(243,201,207,.35);background:rgba(255,255,255,.08);color:#fff;font:400 16px Cairo,sans-serif;text-align:center}
+input::placeholder{color:rgba(251,233,238,.55)}
+input:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button{padding:12px;border:0;border-radius:12px;background:var(--gold);color:#3a0d1a;font:700 16px Cairo,sans-serif;cursor:pointer}
+.err{min-height:22px;margin:0;text-align:center;font-size:14px;color:#ff9aa8}
+.shake{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.rosebox{position:absolute;top:0;left:0;width:340px;height:290px;opacity:0;pointer-events:none;transition:opacity 1s;display:grid;place-items:center;font-size:120px}
+.rosebox canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.env{position:absolute;left:0;top:300px;width:340px;height:230px;perspective:900px}
+.env>*{position:absolute;transition:opacity .8s}
+.back{inset:0;background:var(--pink3);border-radius:6px;z-index:1}
+.letter{left:20px;top:20px;width:300px;height:200px;box-sizing:border-box;padding:20px 24px;background:var(--paper);border-radius:6px;z-index:2;display:grid;place-items:center;text-align:center;font:400 21px/1.85 'Aref Ruqaa',serif;color:var(--ink);outline:1px solid rgba(217,164,65,.7);outline-offset:-8px;box-shadow:0 4px 14px rgba(0,0,0,.3);transition:transform .9s cubic-bezier(.3,.7,.2,1),box-shadow .9s}
+.front{inset:0;z-index:3;pointer-events:none;filter:drop-shadow(0 -1px 1px rgba(90,18,36,.3))}
+.front::before,.front::after{content:"";position:absolute;top:0;border-top:115px solid transparent;border-bottom:115px solid transparent}
+.front::before{left:0;border-left:170px solid var(--pink2)}
+.front::after{right:0;border-right:170px solid var(--pink2)}
+.bot{left:0;bottom:0;z-index:3;border-left:170px solid transparent;border-right:170px solid transparent;border-bottom:130px solid var(--pink);filter:drop-shadow(0 -1px 1px rgba(90,18,36,.3))}
+.flap{left:0;top:0;width:0;height:0;border-left:170px solid transparent;border-right:170px solid transparent;border-top:125px solid var(--pink);transform-origin:50% 0;z-index:4;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25));transition:transform .7s ease,z-index 0s .35s,opacity .8s}
+.seal{left:152px;top:100px;width:36px;height:36px;border-radius:50%;z-index:5;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#e8c06a,#a8741f);color:#7a0c1c;font-size:16px;box-shadow:0 2px 5px rgba(0,0,0,.35);transition:opacity .3s,transform .3s}
+.open .login{opacity:0;transform:translateY(-12px);pointer-events:none}
+.open .flap{transform:rotateX(180deg);z-index:1}
+.open .seal{opacity:0;transform:scale(.5)}
+.rise .letter{transform:translateY(-110px)}
+.done .back,.done .front,.done .bot,.done .flap{opacity:0}
+.done .letter{transform:translateY(-20px) scale(1.12);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.done .rosebox{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}.env>*,.letter,.rosebox{transition-duration:.01s}}
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+  <form class="login" id="form" autocomplete="off">
+    <h1>ظرف لرنرون</h1>
+    <p class="sub">اكتبي اسم المستخدم وكلمة السر عشان يتفتح الظرف</p>
+    <input id="user" dir="ltr" placeholder="اسم المستخدم" aria-label="اسم المستخدم" autocapitalize="off" required>
+    <input id="pass" dir="ltr" type="password" placeholder="كلمة السر" aria-label="كلمة السر" required>
+    <button type="submit" id="btn">افتحي الظرف</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+
+  <div class="rosebox" id="rosebox"><canvas id="cv"></canvas></div>
+
+  <div class="env">
+    <div class="back"></div>
+    <div class="letter">ربنا يوفقك يا رنرون في الكلية وتخلصي وتخشي كلية تمريض واشوفك احسن ممرضه❤️</div>
+    <div class="front"></div>
+    <div class="bot"></div>
+    <div class="flap"></div>
+    <div class="seal">❤</div>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const USER = 'rana', PASS = '2592007';
+const toEn = s => s.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+
+let startRose = () => {};
+try {
+  const W = 340, H = 290;
+  const renderer = new THREE.WebGLRenderer({ canvas: $('cv'), antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(W, H, false);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(38, W / H, 0.1, 50);
+  camera.position.set(0, 1.4, 6.4);
+  camera.lookAt(0, -0.8, 0);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.65));
+  const sun = new THREE.DirectionalLight(0xfff1f1, 1); sun.position.set(3, 6, 5); scene.add(sun);
+  const glow = new THREE.PointLight(0xff6a88, 0.6); glow.position.set(-4, 1, 3); scene.add(glow);
+
+  const root = new THREE.Group(), spin = new THREE.Group();
+  root.rotation.x = 0.28; root.add(spin); scene.add(root);
+  const dark = new THREE.Color(0x6e0a1b), bright = new THREE.Color(0xd91a38);
+  const N = 30;
+  for (let i = 0; i < N; i++) {
+    const t = i / (N - 1), s = 0.22 + t * 0.78, L = 2.7 - t * 1.3;
+    const geo = new THREE.SphereGeometry(s, 20, 12, Math.PI / 2 - L / 2, L, 0.05, 1.75);
+    const mat = new THREE.MeshStandardMaterial({ color: dark.clone().lerp(bright, Math.min(1, t * 1.3)), roughness: 0.5, metalness: 0.05, side: THREE.DoubleSide });
+    const petal = new THREE.Mesh(geo, mat);
+    petal.position.y = 1.0 - t * 0.35 - s;
+    petal.rotation.x = 0.05 + Math.pow(t, 1.6);
+    const hold = new THREE.Group(); hold.rotation.y = i * 2.4; hold.add(petal); spin.add(hold);
+  }
+  const green = new THREE.MeshStandardMaterial({ color: 0x1f6b3a, roughness: 0.7 });
+  const core = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 8), new THREE.MeshStandardMaterial({ color: 0x5a0816 }));
+  core.position.y = 0.88; spin.add(core);
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 2.4, 12), green); stem.position.y = -1.45; spin.add(stem);
+  const calyx = new THREE.Mesh(new THREE.SphereGeometry(0.42, 16, 10), green); calyx.scale.y = 0.55; calyx.position.y = -0.38; spin.add(calyx);
+  [-1, 1].forEach(d => {
+    const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.5, 16, 8), new THREE.MeshStandardMaterial({ color: 0x2e8b4f, roughness: 0.6 }));
+    leaf.scale.set(1, 0.07, 0.45); leaf.position.set(d * 0.55, -1.5 - (d > 0 ? 0.25 : 0), 0); leaf.rotation.z = d * 0.45; spin.add(leaf);
+  });
+
+  let drag = false, lastX = 0, t0 = 0;
+  const cv = $('cv');
+  cv.addEventListener('pointerdown', e => { drag = true; lastX = e.clientX; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { if (drag) { spin.rotation.y += (e.clientX - lastX) * 0.01; lastX = e.clientX; } });
+  ['pointerup', 'pointercancel'].forEach(ev => cv.addEventListener(ev, () => drag = false));
+
+  const loop = now => {
+    requestAnimationFrame(loop);
+    const k = Math.min(1, (now - t0) / 1600), c1 = 1.70158, c3 = c1 + 1;
+    const e = 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2);
+    root.scale.setScalar(0.15 + 0.85 * e);
+    root.position.y = (1 - e) * -1.5 + Math.sin(now / 900) * 0.04;
+    if (!drag) spin.rotation.y += 0.008;
+    renderer.render(scene, camera);
+  };
+  startRose = () => { t0 = performance.now(); requestAnimationFrame(loop); };
+} catch (err) {
+  $('rosebox').textContent = '🌹';
+}
+
+$('form').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const u = $('user').value.trim().toLowerCase(), p = toEn($('pass').value.trim());
+  if (u === USER && p === PASS) {
+    $('btn').disabled = true;
+    document.activeElement.blur();
+    const st = $('stage');
+    st.classList.add('open');
+    setTimeout(() => st.classList.add('rise'), 700);
+    setTimeout(() => { st.classList.add('done'); startRose(); }, 1900);
+  } else {
+    $('err').textContent = 'اسم المستخدم أو كلمة السر غلط، جربي تاني';
+    const f = $('form'); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');
+    if (navigator.vibrate) navigator.vibrate(120);
+  }
+});
+</script>
+</body>
+</html>
